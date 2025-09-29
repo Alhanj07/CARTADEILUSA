@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Carta para mi mejor amiga</title>
+  <style>
+    :root{
+      --menta:#a8e6cf;
+      --verde:#2d6a4f;
+      --titulo:#1b4332;
+      --shadow:0 6px 20px rgba(0,0,0,.18);
+    }
+
+    /* Base */
+    html,body{margin:0}
+    body{
+      background:var(--menta);
+      font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif;
+      display:flex; justify-content:center;
+      padding:40px 0; overflow-x:hidden;
+    }
+
+    /* Layout contenedor (ancho desktop) */
+    .contenedor{ position:relative; width:950px; }
+
+    /* Carta */
+    .carta{
+      background:#ffffffcc; backdrop-filter:blur(4px);
+      border-radius:20px; padding:40px; max-width:650px; margin:0 auto;
+      box-shadow:var(--shadow); position:relative; z-index:1;
+    }
+    h1{
+      font-family:"Brush Script MT",cursive;
+      font-size:38px; text-align:center; color:var(--titulo); margin:0 0 20px;
+    }
+    .texto{ color:#333; line-height:1.65; font-size:18px; white-space:pre-line; text-align:justify; }
+
+    /* Fotos estilo polaroid (modo escritorio: alrededor) */
+    .foto{
+      position:absolute; width:130px; aspect-ratio:3/4; object-fit:cover;
+      border:6px solid #fff; border-radius:10px; box-shadow:0 8px 18px rgba(0,0,0,.35);
+      transition:transform .25s ease; will-change:transform; user-select:none;
+    }
+    .foto:hover{ transform:scale(1.12) rotate(0deg); z-index:3; }
+
+    /* Posiciones escritorio */
+    .f1 { top:-30px; left:10px; transform:rotate(-5deg) }
+    .f2 { top:50px; left:-150px; transform:rotate(8deg) }
+    .f3 { top:200px; left:-170px; transform:rotate(-7deg) }
+    .f4 { top:380px; left:-140px; transform:rotate(6deg) }
+    .f5 { bottom:100px; left:-160px; transform:rotate(-8deg) }
+    .f6 { bottom:-40px; left:0; transform:rotate(5deg) }
+
+    .f7  { top:-20px; right:10px; transform:rotate(5deg) }
+    .f8  { top:80px; right:-160px; transform:rotate(-6deg) }
+    .f9  { top:260px; right:-180px; transform:rotate(7deg) }
+    .f10 { top:420px; right:-150px; transform:rotate(-9deg) }
+    .f11 { bottom:120px; right:-160px; transform:rotate(6deg) }
+    .f12 { bottom:-50px; right:0; transform:rotate(-5deg) }
+
+    /* Mariposas */
+    .mariposa{
+      position:fixed; font-size:38px; opacity:.9; z-index:0;
+      animation:volar linear infinite;
+      filter:drop-shadow(0 2px 2px rgba(0,0,0,.15));
+      pointer-events:none; user-select:none;
+    }
+    @keyframes volar{
+      0%{transform:translateY(0) rotate(0)}
+      50%{transform:translateY(-100px) rotate(18deg)}
+      100%{transform:translateY(0) rotate(-12deg)}
+    }
+    .m1{top:10%; left:5%; animation-duration:8s}
+    .m2{top:70%; left:10%; animation-duration:12s}
+    .m3{top:20%; right:8%; animation-duration:10s}
+    .m4{bottom:10%; right:15%; animation-duration:14s}
+    .m5{bottom:30%; left:40%; animation-duration:9s}
+    .m6{top:5%; left:50%; animation-duration:11s}
+    .m7{top:40%; left:80%; animation-duration:13s}
+    .m8{bottom:20%; left:70%; animation-duration:15s}
+    .m9{top:60%; right:40%; animation-duration:9s}
+    .m10{top:85%; right:60%; animation-duration:16s}
+    .m11{top:15%; right:30%; animation-duration:12s}
+    .m12{bottom:5%; left:20%; animation-duration:10s}
+
+    /* Botón música */
+    #music-btn{
+      position:fixed; right:16px; bottom:16px; z-index:10;
+      width:60px; height:60px; border-radius:50%;
+      border:none; background:var(--verde); color:#fff; font-size:28px; cursor:pointer;
+      box-shadow:0 8px 18px rgba(0,0,0,.28);
+      transition:transform .2s ease, background .25s ease;
+      touch-action:manipulation;
+    }
+    #music-btn:hover{ transform:scale(1.08) }
+    #music-btn.active{ background:#ff4d6d }
+
+    /* ======= RESPONSIVE ======= */
+    /* Tablets */
+    @media (max-width: 992px){
+      .contenedor{ width:100%; padding:0 20px }
+      .foto{ width:110px }
+      .mariposa{ font-size:32px }
+    }
+
+    /* Celulares */
+    @media (max-width: 768px){
+      body{ padding:22px 0 }
+      .carta{ padding:26px; max-width:680px }
+      h1{ font-size:30px }
+      .texto{ font-size:16px }
+
+      /* Reemplazar “alrededor” por galería bonita debajo */
+      .foto{ position:static; transform:none !important; width:46%; max-width:220px }
+      .polaroids{
+        margin-top:18px; display:flex; flex-wrap:wrap; gap:12px; justify-content:center;
+      }
+      /* Ocultamos las posiciones absolutas en mobile */
+      .f1,.f2,.f3,.f4,.f5,.f6,.f7,.f8,.f9,.f10,.f11,.f12{ position:static }
+
+      /* Mariposas más pequeñas para no tapar */
+      .mariposa{ font-size:26px; opacity:.75 }
+      #music-btn{ width:56px; height:56px; font-size:26px; right:12px; bottom:12px }
+    }
+
+    /* Celulares pequeños */
+    @media (max-width: 420px){
+      .foto{ width:100% }
+      .carta{ padding:20px }
+      h1{ font-size:26px }
+      .texto{ font-size:15px }
+    }
+  </style>
+</head>
+<body>
+  <!-- Audio -->
+  <audio id="bg-music" loop>
+    <source src="C.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Botón música -->
+  <button id="music-btn" aria-label="Reproducir música">🎵</button>
+
+  <!-- Mariposas -->
+  <div class="mariposa m1">🦋</div><div class="mariposa m2">🦋</div>
+  <div class="mariposa m3">🦋</div><div class="mariposa m4">🦋</div>
+  <div class="mariposa m5">🦋</div><div class="mariposa m6">🦋</div>
+  <div class="mariposa m7">🦋</div><div class="mariposa m8">🦋</div>
+  <div class="mariposa m9">🦋</div><div class="mariposa m10">🦋</div>
+  <div class="mariposa m11">🦋</div><div class="mariposa m12">🦋</div>
+
+  <div class="contenedor">
+    <div class="carta">
+      <h1>Para la mas ilusa 💌</h1>
+      <div class="texto">
+Hola quise escribirte esta carta porque se me da mejor escribir ya que en persona no me salen las palabras JSDHADHJA…
+Bueno decirte que estoy muy orgulloso de la persona que eres y por todo lo que has LOGRADO y vas A LOGRAR decirte que aprecio muchísimo tu amistad y no me arrepiento de nada por haberte elegido a ti eres a la única persona que quiero mucho con toda mi alma…
+
+También desearte lo mejor allá en la U que te vaya super bien que te esfuerces al máximo para cumplir tus sueños sabes yo confió en ti yo se que eres capaz de todo y cualquier cosas que te pase en tu camino universitario sé que vas a poder salir adelante como siempre los has hecho…
+
+GRACIAS por ser esa amistad que siempre quise aunque a veces te doy dolores de cabeza pero igual gracias por soportarme, gracias por estar ahí en momentos malos y buenos, gracias por tus feas y duras palabras JSDHAJSAJD, gracias por ser una persona que me aconseja y ve lo que bueno para mi y simplemente GRACIAS RADICALAMONIO POR SER MI MEJOR AMIGA…
+
+Quiero que sepas que de igual forma siempre voy ha estar para ti sin importar la distancia o el tiempo y como siempre te he dicho te voy apoyar en todo y también anhelo que esta amistad nunca se rompa y siga por muchos años mas y eso Erika que te vaya muy bien que te cuides (no te ilusiones con cualquiera al menos que tenga plata ese si e sacas y nos volvemos ricos KJSDJA) y sobre todo que estudies mucho y seas la mejor aunque para mi ya lo eres…
+
+Te quiero un montón con toda mi alma y no vemos en un futuro no muy lejano allá por lo que dije y tu alexa para navidad JSDAJKSD bay bay 
+      </div>
+
+      <!-- En móvil se muestra como galería; en escritorio no ocupa espacio (las absolutas rodean la carta) -->
+      <div class="polaroids">
+        <img src="1.jpg"  alt="foto1"  class="foto f1"  loading="lazy" />
+        <img src="2.jpg"  alt="foto2"  class="foto f2"  loading="lazy" />
+        <img src="3.jpg"  alt="foto3"  class="foto f3"  loading="lazy" />
+        <img src="4.jpg"  alt="foto4"  class="foto f4"  loading="lazy" />
+        <img src="5.jpg"  alt="foto5"  class="foto f5"  loading="lazy" />
+        <img src="6.jpg"  alt="foto6"  class="foto f6"  loading="lazy" />
+        <img src="7.jpg"  alt="foto7"  class="foto f7"  loading="lazy" />
+        <img src="8.jpg"  alt="foto8"  class="foto f8"  loading="lazy" />
+        <img src="9.jpg"  alt="foto9"  class="foto f9"  loading="lazy" />
+        <img src="10.jpg" alt="foto10" class="foto f10" loading="lazy" />
+        <img src="11.jpg" alt="foto11" class="foto f11" loading="lazy" />
+        <img src="12.jpg" alt="foto12" class="foto f12" loading="lazy" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const music = document.getElementById('bg-music');
+    const btn = document.getElementById('music-btn');
+    btn.addEventListener('click', async () => {
+      try{
+        if (music.paused){ await music.play(); btn.classList.add('active'); }
+        else { music.pause(); btn.classList.remove('active'); }
+      }catch(e){ console.log(e); }
+    });
+  </script>
+</body>
+</html>
